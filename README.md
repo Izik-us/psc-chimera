@@ -94,28 +94,28 @@ The canonical bridge implementation is in `chimera/schrodinger_bridge.py`.
 
 It is an **entropic Brownian Schrödinger-bridge approximation in a local SE(3) coordinate chart**. Translation is Euclidean and rotation is represented locally with
 
-\[
+$$
 \omega = \log(R_0^T R), \qquad R = R_0\exp(\omega).
-\]
+$$
 
 The endpoint coupling is computed with log-domain Sinkhorn scaling. For the reference SDE
 
-\[
+$$
 dX_t = \sqrt{2D}\,dW_t,
-\]
+$$
 
 the conditional Brownian bridge is
 
-\[
+$$
 X_t\mid X_0,X_1 \sim
 \mathcal N((1-t)X_0+tX_1,\;2Dt(1-t)I),
-\]
+$$
 
 with conditional drift
 
-\[
+$$
 b^*(x,t\mid x_1)=\frac{x_1-x}{1-t}.
-\]
+$$
 
 Training samples target endpoints from the **entropic endpoint coupling**, rather than simply pairing source `i` with target `i`. Sampling uses Euler-Maruyama because the Schrödinger bridge is stochastic.
 
@@ -145,10 +145,10 @@ for gradient conflict detection.
 
 `chimera.dpo.DPOTrainer` implements the standard reference-policy DPO objective
 
-\[
+$$
 -\log\sigma\left(\beta[(\log\pi_\theta(y_w|x)-\log\pi_{ref}(y_w|x))
 -(\log\pi_\theta(y_l|x)-\log\pi_{ref}(y_l|x))]\right).
-\]
+$$
 
 The reference policy is frozen. If sequence masks are supplied, padding positions are excluded from the sequence log probability. A policy can provide `logprob(context, tokens)` or callable token logits for masked likelihoods.
 
@@ -165,11 +165,11 @@ The legacy preference-training implementation remains isolated from the canonica
 
 Expected Improvement uses the standard deviation, not the variance:
 
-\[
+$$
 EI(x)=(\mu-f^*-\xi)\Phi(Z)+\sigma\phi(Z),
 \qquad
 Z=\frac{\mu-f^*-\xi}{\sigma}.
-\]
+$$
 
 Heterogeneous objectives are normalized before scalarization. The estimator also preserves each module's original training/evaluation mode while activating only dropout layers.
 
