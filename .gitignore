@@ -78,3 +78,11 @@ temp/
 #code workspaces
 chimera/
 *.code-workspace
+
+#Agentic Harness config files, sessions, and sandbox workspaces
+.nsoh/
+
+#github settings
+.github/
+
+report.20261125.133604.6548.0.001.json
